@@ -1,0 +1,28 @@
+
+
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;color:#1f2937;background:#fff;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;background:#111827;color:#fff;position:sticky;top:0;z-index:5}
+header a{color:#fff;text-decoration:none;margin-right:14px}
+.logo{font-size:1.2rem}
+.lang button{background:#374151;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer;margin-left:4px}
+.lang button.on{background:#f59e0b;color:#111}
+.hero{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff}
+.hero h1{margin:0 0 8px;font-size:2rem}
+.btn{display:inline-block;margin-top:14px;background:#f59e0b;color:#111;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700}
+section{max-width:900px;margin:auto;padding:40px 20px}
+.alt{background:#f3f4f6;max-width:none}.alt>*{max-width:860px;margin-left:auto;margin-right:auto}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{border:1px solid #e5e7eb;border-radius:12px;padding:20px;box-shadow:0 2px 8px #0001;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}.card p{margin:0}
+.pic{font-size:3.5rem;text-align:center;background:#f3f4f6;border-radius:8px;padding:14px}
+.price{font-size:1.4rem;font-weight:700;color:#1e3a8a}
+select{margin-left:8px;padding:4px}
+[data-youpi-pay]{background:#16a34a;color:#fff;border:0;padding:12px;border-radius:8px;font-size:1rem;cursor:pointer;margin-top:6px}
+[data-youpi-pay]:hover{background:#15803d}
+.how{margin-top:20px;color:#4b5563;font-size:.95rem}
+.notice{background:#fef3c7;border-bottom:2px solid #f59e0b;padding:12px 20px;text-align:center}
+footer{text-align:center;padding:20px;background:#111827;color:#9ca3af}
+.status{max-width:520px;margin:80px auto;text-align:center;padding:20px}
+.status .icon{font-size:4rem}
