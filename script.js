@@ -2,7 +2,9 @@ const PRODUCTS = [
   { id: "HOODIE", en: "SBS Hoodie", hi: "SBS हुडी", price: 950, sizes: true,
     d_en: "Warm, soft and comfortable hoodie.", d_hi: "गर्म, नरम और आरामदायक हुडी।" },
   { id: "TSHIRT", en: "SBS T-Shirt", hi: "SBS टी-शर्ट", price: 350, sizes: true,
-    d_en: "Light cotton T-shirt for every day.", d_hi: "रोज़ पहनने के लिए हल्की कॉटन टी-शर्ट।" }
+    d_en: "Light cotton T-shirt for every day.", d_hi: "रोज़ पहनने के लिए हल्की कॉटन टी-शर्ट।" },
+  { id: "DEMO", en: "Demo", hi: "डेमो", price: 1, sizes: false,
+    d_en: "Test product to check that payment works.", d_hi: "पेमेंट चेक करने के लिए टेस्ट प्रोडक्ट।" }
 ];
 let lang = "en";
 
@@ -34,25 +36,25 @@ function render() {
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = `
-      <div class="pic">${p.id === "HOODIE" ? "🧥" : "👕"}</div>
+      <div class="pic">${p.id === "HOODIE" ? "🧥" : p.id === "TSHIRT" ? "👕" : "🧪"}</div>
       <h3>${t(p.en, p.hi)}</h3>
       <p>${t(p.d_en, p.d_hi)}</p>
       <div class="price">₹${p.price}</div>
-      <label>${t("Size", "साइज़")}
+      ${p.sizes ? `<label>${t("Size", "साइज़")}
         <select>${["S","M","L","XL"].map(s => `<option>${s}</option>`).join("")}</select>
-      </label>`;
+      </label>` : ""}`;
     const btn = document.createElement("button");
     btn.setAttribute("data-youpi-pay", "");
     btn.setAttribute("data-order-id", orderId);
     btn.setAttribute("data-amount", p.price);
     btn.setAttribute("data-name", CONFIG.SHOP_NAME);
-    btn.setAttribute("data-description", p.en + " (Size S)");
+    btn.setAttribute("data-description", p.sizes ? p.en + " (Size S)" : p.en);
     btn.setAttribute("data-success-url", new URL("success.html", location.href).href);
     btn.setAttribute("data-failed-url", new URL("failed.html", location.href).href);
     btn.setAttribute("data-expired-url", new URL("expired.html", location.href).href);
     btn.setAttribute("data-cancelled-url", new URL("cancelled.html", location.href).href);
     btn.textContent = "Pay ₹" + p.price;
-    card.querySelector("select").addEventListener("change", e =>
+    if (p.sizes) card.querySelector("select").addEventListener("change", e =>
       btn.setAttribute("data-description", p.en + " (Size " + e.target.value + ")"));
     card.appendChild(btn);
     grid.appendChild(card);
